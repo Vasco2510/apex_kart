@@ -1,0 +1,1 @@
+{"name":"loo_a","entry":"agent.py","class":"Agent","config":{"checkpoint":"model.pt","device":"cpu"}}

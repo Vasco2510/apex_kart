@@ -74,3 +74,7 @@ episode_id/
   checksums.json
   READY.json
 ```
+
+## Laboratorio: pipeline de entrenamiento y trabajo entre PCs
+
+El pipeline de entrenamiento (DAgger, PPO, torneos) y el trabajo de las PCs del laboratorio están en [`lab/`](lab/README.md). Esa guía explica qué va a git y qué va a Google Drive, cómo commitea cada PC sin pisarse, cómo montar una PC nueva desde cero y el estado actual del entrenamiento.

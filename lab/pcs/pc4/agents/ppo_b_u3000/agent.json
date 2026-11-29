@@ -1,0 +1,9 @@
+{
+  "name": "ppo_b_u3000",
+  "entry": "agent.py",
+  "class": "Agent",
+  "config": {
+    "checkpoint": "model.pt",
+    "device": "cpu"
+  }
+}

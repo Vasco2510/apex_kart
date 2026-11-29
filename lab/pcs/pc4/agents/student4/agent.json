@@ -1,0 +1,9 @@
+{
+  "name": "student4",
+  "entry": "agent.py",
+  "class": "Agent",
+  "config": {
+    "checkpoint": "model.pt",
+    "device": "cpu"
+  }
+}

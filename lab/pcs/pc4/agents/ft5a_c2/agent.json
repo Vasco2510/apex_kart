@@ -1,0 +1,1 @@
+{"name":"ft5a_c2","entry":"agent.py","class":"Agent","config":{"checkpoint":"model.pt","device":"cpu"}}

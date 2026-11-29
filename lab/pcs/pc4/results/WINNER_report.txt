@@ -1,0 +1,88 @@
+=== t_final_ppo (20 pistas, --seeds 3 --rng-seed 789, 450 s, PC4) ===
+races 60 valid 60; invalid: []
+ppo_c_u05000 meanpos 3.98  finished 60/60  wins 13  podiums 28
+ppo_b_u3000 meanpos 4.52  finished 59/60  wins 11  podiums 24
+ppo_a_u04600 meanpos 4.70  finished 60/60  wins 11  podiums 22
+student5a   meanpos 5.68  finished 60/60  wins 3  podiums 14
+ppo_a_u04600-student5a pos -0.98 95% CI [-1.90, -0.07] (races: ppo_a_u04600 ahead 37, behind 23; tracks by mean: ppo_a_u04600 better 15, worse 5, tie 0)
+   per-track mean diff: {'sandtrack': -4.67, 'snowtuxpeak': -4.0, 'abyss': -3.0, 'candela_city': -2.67, 'snowmountain': -2.33, 'cornfield_crossing': -2.0, 'scotland': -1.33, 'black_forest': -1.0, 'cocoa_temple': -1.0, 'hacienda': -1.0, 'olivermath': -1.0, 'xr591': -1.0, 'gran_paradiso_island': -0.67, 'lighthouse': -0.67, 'fortmagma': -0.33, 'zengarden': 0.33, 'volcano_island': 0.67, 'minigolf': 1.67, 'stk_enterprise': 2.0, 'ravenbridge_mansion': 2.33}
+ppo_b_u3000-student5a pos -1.17 95% CI [-2.03, -0.30] (races: ppo_b_u3000 ahead 39, behind 21; tracks by mean: ppo_b_u3000 better 16, worse 3, tie 1)
+   per-track mean diff: {'fortmagma': -3.67, 'snowmountain': -3.67, 'zengarden': -3.33, 'olivermath': -2.67, 'gran_paradiso_island': -2.0, 'hacienda': -2.0, 'sandtrack': -2.0, 'lighthouse': -1.67, 'scotland': -1.67, 'cocoa_temple': -1.33, 'abyss': -1.0, 'cornfield_crossing': -1.0, 'snowtuxpeak': -1.0, 'candela_city': -0.67, 'stk_enterprise': -0.67, 'xr591': -0.67, 'ravenbridge_mansion': 0.0, 'black_forest': 0.33, 'minigolf': 1.33, 'volcano_island': 4.0}
+ppo_c_u05000-student5a pos -1.70 95% CI [-2.58, -0.80] (races: ppo_c_u05000 ahead 42, behind 18; tracks by mean: ppo_c_u05000 better 15, worse 5, tie 0)
+   per-track mean diff: {'snowtuxpeak': -5.67, 'abyss': -5.0, 'olivermath': -4.33, 'snowmountain': -4.0, 'candela_city': -3.33, 'cornfield_crossing': -3.0, 'fortmagma': -3.0, 'cocoa_temple': -2.33, 'xr591': -2.33, 'gran_paradiso_island': -2.0, 'sandtrack': -2.0, 'hacienda': -1.67, 'scotland': -1.67, 'black_forest': -1.33, 'volcano_island': -0.67, 'lighthouse': 0.33, 'zengarden': 0.67, 'ravenbridge_mansion': 1.0, 'stk_enterprise': 2.0, 'minigolf': 4.33}
+Races where a candidate did NOT finish and student5a did:
+   olivermath             seed   488420683 ppo_b_u3000 dist 1441 vs 5a 1488 (5a time 71s)
+Per-track mean position:
+   abyss                  ppo_a_u04600 3.7 (3/3)  ppo_b_u3000 5.7 (3/3)  ppo_c_u05000 1.7 (3/3)  student5a 6.7 (3/3)
+   black_forest           ppo_a_u04600 5.0 (3/3)  ppo_b_u3000 6.3 (3/3)  ppo_c_u05000 4.7 (3/3)  student5a 6.0 (3/3)
+   candela_city           ppo_a_u04600 2.0 (3/3)  ppo_b_u3000 4.0 (3/3)  ppo_c_u05000 1.3 (3/3)  student5a 4.7 (3/3)
+   cocoa_temple           ppo_a_u04600 4.3 (3/3)  ppo_b_u3000 4.0 (3/3)  ppo_c_u05000 3.0 (3/3)  student5a 5.3 (3/3)
+   cornfield_crossing     ppo_a_u04600 3.3 (3/3)  ppo_b_u3000 4.3 (3/3)  ppo_c_u05000 2.3 (3/3)  student5a 5.3 (3/3)
+   fortmagma              ppo_a_u04600 6.3 (3/3)  ppo_b_u3000 3.0 (3/3)  ppo_c_u05000 3.7 (3/3)  student5a 6.7 (3/3)
+   gran_paradiso_island   ppo_a_u04600 5.0 (3/3)  ppo_b_u3000 3.7 (3/3)  ppo_c_u05000 3.7 (3/3)  student5a 5.7 (3/3)
+   hacienda               ppo_a_u04600 4.3 (3/3)  ppo_b_u3000 3.3 (3/3)  ppo_c_u05000 3.7 (3/3)  student5a 5.3 (3/3)
+   lighthouse             ppo_a_u04600 4.3 (3/3)  ppo_b_u3000 3.3 (3/3)  ppo_c_u05000 5.3 (3/3)  student5a 5.0 (3/3)
+   minigolf               ppo_a_u04600 5.0 (3/3)  ppo_b_u3000 4.7 (3/3)  ppo_c_u05000 7.7 (3/3)  student5a 3.3 (3/3)
+   olivermath             ppo_a_u04600 6.3 (3/3)  ppo_b_u3000 4.7 (2/3)  ppo_c_u05000 3.0 (3/3)  student5a 7.3 (3/3)
+   ravenbridge_mansion    ppo_a_u04600 6.0 (3/3)  ppo_b_u3000 3.7 (3/3)  ppo_c_u05000 4.7 (3/3)  student5a 3.7 (3/3)
+   sandtrack              ppo_a_u04600 3.0 (3/3)  ppo_b_u3000 5.7 (3/3)  ppo_c_u05000 5.7 (3/3)  student5a 7.7 (3/3)
+   scotland               ppo_a_u04600 4.0 (3/3)  ppo_b_u3000 3.7 (3/3)  ppo_c_u05000 3.7 (3/3)  student5a 5.3 (3/3)
+   snowmountain           ppo_a_u04600 5.7 (3/3)  ppo_b_u3000 4.3 (3/3)  ppo_c_u05000 4.0 (3/3)  student5a 8.0 (3/3)
+   snowtuxpeak            ppo_a_u04600 3.0 (3/3)  ppo_b_u3000 6.0 (3/3)  ppo_c_u05000 1.3 (3/3)  student5a 7.0 (3/3)
+   stk_enterprise         ppo_a_u04600 6.7 (3/3)  ppo_b_u3000 4.0 (3/3)  ppo_c_u05000 6.7 (3/3)  student5a 4.7 (3/3)
+   volcano_island         ppo_a_u04600 3.3 (3/3)  ppo_b_u3000 6.7 (3/3)  ppo_c_u05000 2.0 (3/3)  student5a 2.7 (3/3)
+   xr591                  ppo_a_u04600 6.3 (3/3)  ppo_b_u3000 6.7 (3/3)  ppo_c_u05000 5.0 (3/3)  student5a 7.3 (3/3)
+   zengarden              ppo_a_u04600 6.3 (3/3)  ppo_b_u3000 2.7 (3/3)  ppo_c_u05000 6.7 (3/3)  student5a 6.0 (3/3)
+Pairwise: row ahead of column (races won head-to-head / n), mean pos diff row-col [95% CI]
+  student5a     vs ppo_a_u04600  ahead 23/60  diff +0.98 [+0.07, +1.90]
+  student5a     vs ppo_b_u3000   ahead 21/60  diff +1.17 [+0.30, +2.03]
+  student5a     vs ppo_c_u05000  ahead 18/60  diff +1.70 [+0.80, +2.58]
+  ppo_a_u04600  vs student5a     ahead 37/60  diff -0.98 [-1.88, -0.07]
+  ppo_a_u04600  vs ppo_b_u3000   ahead 27/60  diff +0.18 [-0.73, +1.10]
+  ppo_a_u04600  vs ppo_c_u05000  ahead 26/60  diff +0.72 [-0.17, +1.58]
+  ppo_b_u3000   vs student5a     ahead 39/60  diff -1.17 [-2.03, -0.32]
+  ppo_b_u3000   vs ppo_a_u04600  ahead 33/60  diff -0.18 [-1.10, +0.77]
+  ppo_b_u3000   vs ppo_c_u05000  ahead 28/60  diff +0.53 [-0.47, +1.53]
+  ppo_c_u05000  vs student5a     ahead 42/60  diff -1.70 [-2.58, -0.80]
+  ppo_c_u05000  vs ppo_a_u04600  ahead 34/60  diff -0.72 [-1.60, +0.17]
+  ppo_c_u05000  vs ppo_b_u3000   ahead 32/60  diff -0.53 [-1.53, +0.47]
+
+=== t_known2 (20 pistas, --seeds 3 --rng-seed 91, 450 s, PC4) ===
+races 60 valid 60; invalid: []
+student4    meanpos 4.22  finished 60/60  wins 14  podiums 27
+student5a   meanpos 4.60  finished 60/60  wins 12  podiums 26
+ft5a_p2     meanpos 4.88  finished 60/60  wins 8  podiums 17
+ft5a_c2     meanpos 5.52  finished 57/60  wins 6  podiums 17
+ft5a_c2-student5a pos +0.92 95% CI [-0.18, +2.00] (races: ft5a_c2 ahead 24, behind 36; tracks by mean: ft5a_c2 better 7, worse 13, tie 0)
+   per-track mean diff: {'cocoa_temple': -4.0, 'gran_paradiso_island': -4.0, 'candela_city': -3.67, 'abyss': -3.0, 'hacienda': -3.0, 'fortmagma': -1.67, 'cornfield_crossing': -1.33, 'ravenbridge_mansion': 0.33, 'zengarden': 0.67, 'sandtrack': 1.0, 'minigolf': 1.67, 'snowmountain': 1.67, 'xr591': 2.0, 'stk_enterprise': 3.0, 'olivermath': 3.33, 'snowtuxpeak': 3.67, 'lighthouse': 4.0, 'black_forest': 4.33, 'scotland': 6.33, 'volcano_island': 7.0}
+ft5a_p2-student5a pos +0.28 95% CI [-0.65, +1.22] (races: ft5a_p2 ahead 29, behind 31; tracks by mean: ft5a_p2 better 9, worse 10, tie 1)
+   per-track mean diff: {'cocoa_temple': -4.0, 'hacienda': -2.67, 'cornfield_crossing': -1.67, 'minigolf': -1.67, 'abyss': -1.33, 'candela_city': -1.0, 'sandtrack': -0.67, 'stk_enterprise': -0.67, 'gran_paradiso_island': -0.33, 'xr591': 0.0, 'black_forest': 0.33, 'snowmountain': 1.0, 'olivermath': 1.33, 'ravenbridge_mansion': 1.33, 'fortmagma': 1.67, 'volcano_island': 2.33, 'lighthouse': 2.67, 'zengarden': 2.67, 'snowtuxpeak': 3.0, 'scotland': 3.33}
+student4-student5a pos -0.38 95% CI [-1.37, +0.60] (races: student4 ahead 32, behind 28; tracks by mean: student4 better 10, worse 10, tie 0)
+   per-track mean diff: {'abyss': -6.0, 'cocoa_temple': -3.33, 'gran_paradiso_island': -3.33, 'candela_city': -3.0, 'cornfield_crossing': -2.33, 'minigolf': -1.67, 'sandtrack': -1.67, 'snowmountain': -0.67, 'zengarden': -0.67, 'xr591': -0.33, 'fortmagma': 0.33, 'olivermath': 0.33, 'scotland': 1.0, 'black_forest': 1.33, 'ravenbridge_mansion': 1.33, 'volcano_island': 1.33, 'stk_enterprise': 1.67, 'lighthouse': 2.0, 'snowtuxpeak': 2.33, 'hacienda': 3.67}
+Races where a candidate did NOT finish and student5a did:
+   stk_enterprise         seed  1517674071 ft5a_c2     dist 193 vs 5a 4405 (5a time 240s)
+   stk_enterprise         seed   254993475 ft5a_c2     dist 1680 vs 5a 4405 (5a time 198s)
+   volcano_island         seed  1779520451 ft5a_c2     dist 4482 vs 5a 6201 (5a time 255s)
+Per-track mean position:
+   abyss                  ft5a_c2 4.7 (3/3)  ft5a_p2 6.3 (3/3)  student4 1.7 (3/3)  student5a 7.7 (3/3)
+   black_forest           ft5a_c2 7.7 (3/3)  ft5a_p2 3.7 (3/3)  student4 4.7 (3/3)  student5a 3.3 (3/3)
+   candela_city           ft5a_c2 1.7 (3/3)  ft5a_p2 4.3 (3/3)  student4 2.3 (3/3)  student5a 5.3 (3/3)
+   cocoa_temple           ft5a_c2 3.0 (3/3)  ft5a_p2 3.0 (3/3)  student4 3.7 (3/3)  student5a 7.0 (3/3)
+   cornfield_crossing     ft5a_c2 4.3 (3/3)  ft5a_p2 4.0 (3/3)  student4 3.3 (3/3)  student5a 5.7 (3/3)
+   fortmagma              ft5a_c2 4.3 (3/3)  ft5a_p2 7.7 (3/3)  student4 6.3 (3/3)  student5a 6.0 (3/3)
+   gran_paradiso_island   ft5a_c2 1.7 (3/3)  ft5a_p2 5.3 (3/3)  student4 2.3 (3/3)  student5a 5.7 (3/3)
+   hacienda               ft5a_c2 1.3 (3/3)  ft5a_p2 1.7 (3/3)  student4 8.0 (3/3)  student5a 4.3 (3/3)
+   lighthouse             ft5a_c2 5.7 (3/3)  ft5a_p2 4.3 (3/3)  student4 3.7 (3/3)  student5a 1.7 (3/3)
+   minigolf               ft5a_c2 6.3 (3/3)  ft5a_p2 3.0 (3/3)  student4 3.0 (3/3)  student5a 4.7 (3/3)
+   olivermath             ft5a_c2 7.0 (3/3)  ft5a_p2 5.0 (3/3)  student4 4.0 (3/3)  student5a 3.7 (3/3)
+   ravenbridge_mansion    ft5a_c2 4.3 (3/3)  ft5a_p2 5.3 (3/3)  student4 5.3 (3/3)  student5a 4.0 (3/3)
+   sandtrack              ft5a_c2 7.0 (3/3)  ft5a_p2 5.3 (3/3)  student4 4.3 (3/3)  student5a 6.0 (3/3)
+   scotland               ft5a_c2 8.0 (3/3)  ft5a_p2 5.0 (3/3)  student4 2.7 (3/3)  student5a 1.7 (3/3)
+   snowmountain           ft5a_c2 7.3 (3/3)  ft5a_p2 6.7 (3/3)  student4 5.0 (3/3)  student5a 5.7 (3/3)
+   snowtuxpeak            ft5a_c2 6.7 (3/3)  ft5a_p2 6.0 (3/3)  student4 5.3 (3/3)  student5a 3.0 (3/3)
+   stk_enterprise         ft5a_c2 8.0 (1/3)  ft5a_p2 4.3 (3/3)  student4 6.7 (3/3)  student5a 5.0 (3/3)
+   volcano_island         ft5a_c2 8.0 (2/3)  ft5a_p2 3.3 (3/3)  student4 2.3 (3/3)  student5a 1.0 (3/3)
+   xr591                  ft5a_c2 8.0 (3/3)  ft5a_p2 6.0 (3/3)  student4 5.7 (3/3)  student5a 6.0 (3/3)
+   zengarden              ft5a_c2 5.3 (3/3)  ft5a_p2 7.3 (3/3)  student4 4.0 (3/3)  student5a 4.7 (3/3)
+# winner rule: lowest mean pos; within 0.1 -> most wins. stats {'ppo_a_u04600': (np.float64(4.7), 11), 'ppo_b_u3000': (np.float64(4.516666666666667), 11), 'ppo_c_u05000': (np.float64(3.9833333333333334), 13)}; tied ['ppo_c_u05000']
+WINNER=ppo_c_u05000

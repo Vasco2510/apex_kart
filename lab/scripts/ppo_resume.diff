@@ -1,0 +1,68 @@
+--- a/racer/ppo.py (ee561db3)
++++ b/racer/ppo.py (2815db34)
+@@ -154,6 +154,9 @@
+     ap = argparse.ArgumentParser()
+     ap.add_argument("--init", required=True, help="Imitation checkpoint to start from (also the KL anchor)")
+     ap.add_argument("--out", required=True)
++    ap.add_argument("--anchor", default=None, help="KL anchor checkpoint (default: --init)")
++    ap.add_argument("--resume", default=None, help="<out>.resume.pt of an earlier run: restores policy, value, "
++                    "sigma, optimizer and update counter (use the same --anchor as that run)")
+     ap.add_argument("--envs", type=int, default=12)
+     ap.add_argument("--rollout", type=int, default=128, help="Policy steps per env between updates")
+     ap.add_argument("--updates", type=int, default=100000)
+@@ -193,7 +196,7 @@
+     out.parent.mkdir(parents=True, exist_ok=True)
+ 
+     net = load_net(args.init).to(device).eval()          # eval: dropout off, as in the agent.
+-    anchor = load_net(args.init).to(device).eval()
++    anchor = load_net(args.anchor or args.init).to(device).eval()
+     for p in anchor.parameters():
+         p.requires_grad_(False)
+     value = nn.Sequential(nn.Linear(256, 256), nn.SiLU(), nn.Linear(256, 1)).to(device)
+@@ -206,6 +209,14 @@
+         assert all(torch.allclose(a[k], b[k], atol=1e-5) for k in ("steer", "buttons", "aux", "status")), "heads() drifted"
+     opt = torch.optim.Adam([{"params": net.parameters(), "lr": args.lr},
+                             {"params": list(value.parameters()) + [log_std], "lr": args.value_lr}])
++    start_update, steps0 = 0, 0
++    if args.resume:
++        rs = torch.load(args.resume, map_location=device, weights_only=True)
++        net.load_state_dict(rs["net"]); value.load_state_dict(rs["value"]); opt.load_state_dict(rs["opt"])
++        with torch.no_grad():
++            log_std.copy_(rs["log_std"].to(device))
++        start_update, steps0 = int(rs["update"]), int(rs["steps"])
++        print(f"ppo: resumed {args.resume} at update {start_update}, steps {steps0}", flush=True)
+ 
+     # The agent's own state machines (skid, rescue, fire pulse); its network is never used here.
+     import agent as agent_mod
+@@ -233,9 +244,9 @@
+ 
+     T, N = args.rollout, args.envs
+     episodes = collections.deque(maxlen=200)
+-    started, total_steps, log = time.time(), 0, open(out.with_suffix(".log.jsonl"), "a")
++    started, total_steps, log = time.time(), steps0, open(out.with_suffix(".log.jsonl"), "a")
+     print(f"ppo: {N} envs, rollout {T}, device {device}", flush=True)
+-    for update in range(1, args.updates + 1):
++    for update in range(start_update + 1, args.updates + 1):
+         buf_obs = torch.zeros(T, N, len(STACK), 3, 180, 320, dtype=torch.uint8)
+         buf_curv = torch.zeros(T, N)
+         buf_bits = torch.zeros(T, N, BUTTONS)
+@@ -355,7 +366,7 @@
+                     stats["keep"].append(keep.item())
+                     stats["clipfrac"].append(((ratio - 1).abs() > args.clip).float().mean().item())
+         ep = list(episodes)
+-        row = {"update": update, "steps": total_steps, "sps": round(total_steps/(time.time() - started), 1),
++        row = {"update": update, "steps": total_steps, "sps": round((total_steps - steps0)/(time.time() - started), 1),
+                "reward_step": round(float(buf_rew.mean()), 4), "sigma": round(float(log_std.detach().exp()), 4),
+                **{k: round(float(np.mean(v)), 4) for k, v in stats.items()},
+                "episodes": len(ep)}
+@@ -375,6 +386,10 @@
+             tmp = out.with_suffix(".tmp")
+             torch.save(ck, tmp)
+             os.replace(tmp, out)        # Atomic: an interrupted save never leaves a broken model.pt.
++            rs = {"net": ck["net"], "value": {k: v.detach().cpu() for k, v in value.state_dict().items()},
++                  "log_std": log_std.detach().cpu(), "opt": opt.state_dict(), "update": update, "steps": total_steps}
++            torch.save(rs, out.with_suffix(".resume.tmp"))
++            os.replace(out.with_suffix(".resume.tmp"), out.with_suffix(".resume.pt"))
+             if update % args.keep_every == 0 or last:
+                 torch.save(ck, out.with_name(f"{out.stem}_u{update:05d}.pt"))
+         if last:

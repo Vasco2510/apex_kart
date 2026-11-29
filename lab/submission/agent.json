@@ -1,0 +1,9 @@
+{
+  "name": "piedad_con_los_de_elmt",
+  "entry": "agent.py",
+  "class": "Agent",
+  "config": {
+    "checkpoint": "weights/model.pt",
+    "device": "cpu"
+  }
+}

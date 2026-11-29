@@ -1,0 +1,52 @@
+beautifulsoup4==4.15.0
+certifi==2026.10.23
+charset-normalizer==3.5.2
+cloudpickle==3.1.2
+cuda-bindings==13.5.0
+cuda-pathfinder==1.9.1
+cuda-toolkit==13.2.2
+Farama-Notifications==0.0.6
+filelock==4.2.5
+fsspec==2026.9.0
+gdown==6.5.2
+gymnasium==1.4.0
+h5py==3.16.0
+idna==3.20
+imageio-ffmpeg==0.6.0
+Jinja2==3.1.6
+MarkupSafe==3.0.4
+mpmath==1.3.0
+networkx==3.6.1
+numpy==2.4.6
+nvidia-cublas==13.4.1.3
+nvidia-cuda-cccl==13.3.5.0.6
+nvidia-cuda-cupti==13.2.86
+nvidia-cuda-nvrtc==13.2.86
+nvidia-cuda-runtime==13.2.86
+nvidia-cudnn-cu13==9.26.0.51
+nvidia-cufft==12.2.0.57
+nvidia-cufile==1.17.1.22
+nvidia-cusolver==12.2.0.11
+nvidia-cusparse==12.7.10.12
+nvidia-cusparselt-cu13==0.8.1
+nvidia-nccl-cu13==2.30.7
+nvidia-nvjitlink==13.5.37
+nvidia-nvshmem-cu13==3.7.2
+nvidia-nvtx==13.2.86
+packaging @ file:///home/conda/feedstock_root/build_artifacts/bld/rattler-build_packaging_hc364b38_1795582404/work
+pillow==13.0.0
+platformdirs==4.14.0
+pygame==2.6.1
+PySocks==1.7.1
+PySuperTuxKart2 @ file:///home/utec_alumno/piedad/toolkit_nuevo/MarioKar/native/wheels/pysupertuxkart2-0.7.4%2Blookback.1-cp311-cp311-manylinux_2_34_x86_64.whl#sha256=136c0f01ea99c4ddad7a10a1bb2af35e99cf978ddabf01652831ba104b8305ef
+PyYAML==6.0.3
+requests==2.34.2
+soupsieve==4.1.3
+# Editable install with no version control (stk-agent==0.6.8)
+-e /home/utec_alumno/piedad/toolkit_nuevo/MarioKar
+sympy==1.14.0
+torch==2.15.0
+tqdm==4.70.1
+triton==3.9.0
+typing_extensions==4.16.0
+urllib3==2.8.0

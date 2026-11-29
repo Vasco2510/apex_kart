@@ -63,7 +63,7 @@ Para descargar:
 
 Después, siempre:
 ```
-cd ~/piedad && md5sum -c pc4_progress.tar.md5 && tar -xf pc4_progress.tar
+cd ~/piedad && [ "$(md5sum < pc4_progress.tar | cut -c1-32)" = "$(cut -c1-32 pc4_progress.tar.md5)" ] && echo MD5 OK && tar -xf pc4_progress.tar
 bash backup_pc4/setup_new_pc.sh
 ```
 Sigue `backup_pc4/REPLICAR.md` (y `lab/README.md`).

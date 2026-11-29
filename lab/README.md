@@ -2,6 +2,8 @@
 
 Guía para cada PC (y su Claude Code) que trabaje en este repo. Léela entera antes de commitear.
 
+> **¿Eres nuevo en el proyecto?** Empieza por [`CONTINUAR.md`](CONTINUAR.md).
+
 ## Qué hay aquí
 | Ruta | Contenido |
 |---|---|

@@ -1,4 +1,4 @@
-# Modelos de PC4 (los .pt NO van a git: están en Google Drive apex_kart_pc4/pc4_progress.tar)
+# Modelos de PC4 (los .pt NO van a git: están en Google Drive apex_kart_pc4/pc4_progress.tar, ver ../../DRIVE.md)
 
 | carpeta | md5 model.pt | agent.json name |
 |---|---|---|

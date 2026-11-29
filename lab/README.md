@@ -33,6 +33,9 @@ Guía para cada PC (y su Claude Code) que trabaje en este repo. Léela entera an
 6. Autenticación: una deploy key por PC, dentro de `~/piedad/.ssh/`, registrada en GitHub → Settings → Deploy keys → "Allow write access". Se usa solo en este repo:
    `git config core.sshCommand "ssh -i ~/piedad/.ssh/id_apex -o IdentitiesOnly=yes"`.
 
+## Datos en Google Drive
+Ver [`DRIVE.md`](DRIVE.md): estructura, cómo se sube, cómo compartir y descargar, md5.
+
 ## Montar una PC nueva desde cero
 1. `mkdir -p ~/piedad && cd ~/piedad && git clone git@github.com:Vasco2510/apex_kart.git`
 2. Bajar de Drive el paquete de la PC de la que se continúa (p. ej. `apex_kart_pc4/pc4_progress.tar`). Verificar la md5 con `pc4_progress.tar.md5` y hacer `cd ~/piedad && tar -xf pc4_progress.tar`. Contiene `ProyectoDeepLearning/` (código y modelos), `toolkit_nuevo/` (motor con su wheel), `runs_lab/` y las guías.
@@ -54,7 +57,7 @@ Guía para cada PC (y su Claude Code) que trabaje en este repo. Léela entera an
   - `ppo_b_u3000`: −1.17.
   - `ppo_a_u04600`: −0.98.
   - Entre los PPO la diferencia no es significativa.
-- **PPO ronda 2 (`ppo2_c`)** desde `ppo_c_u05000`, con `--kl 0.05`. Se detiene al apagar PC4 (iba por la actualización ~3300 de ~6000). Su posición en entrenamiento no mejoraba y la KL frente al ancla subía hasta ~0.17. Snapshots en el paquete de Drive.
+- **PPO ronda 2 (`ppo2_c`)** desde `ppo_c_u05000`, con `--kl 0.05`. Detenido al apagar PC4 en la actualización 3509 de ~6000 (`model.pt` = u3500). Su posición en entrenamiento no mejoraba y la KL frente al ancla subía hasta ~0.17. Snapshots en el paquete de Drive.
 - **Pendiente:** torneo `t_r2c` (2 snapshots de ppo2_c contra `ppo_c_u05000` y 5a, `--seeds 3 --rng-seed 4040`). Pasos en `backup_pc4/REPLICAR.md`, sección 6.
 - **Hallazgos que siguen abiertos:**
   - Pistas débiles: stk_enterprise, volcano_island, minigolf. Falla la percepción del camino.
